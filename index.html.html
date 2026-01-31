@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Kamu ❤️</title>
+
+<style>
+:root{
+--bg:#0f0f14;
+--card:rgba(28,28,38,.78);
+--accent:#ff5c8a;
+--text:#fff;
+}
+*{box-sizing:border-box}
+
+body{
+margin:0;
+font-family:'Segoe UI',sans-serif;
+background:radial-gradient(circle at top,#1b1b2f,var(--bg));
+color:var(--text);
+overflow:hidden;
+}
+
+.page{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.card{
+background:linear-gradient(180deg,var(--card),rgba(15,15,25,.9));
+backdrop-filter:blur(14px);
+padding:20px;
+border-radius:30px;
+width:90%;
+max-width:380px;
+box-shadow:0 25px 60px rgba(0,0,0,.6);
+display:flex;
+flex-direction:column;
+animation:fade 1s ease;
+}
+
+.scroll-content{
+overflow-y:auto;
+max-height:60vh;
+padding-right:6px;
+}
+
+.name{
+text-align:center;
+font-size:26px;
+color:var(--accent);
+animation:glow 2.5s infinite alternate;
+}
+
+p{font-size:14px;line-height:1.7}
+
+input,button{
+width:100%;
+padding:14px;
+border-radius:18px;
+border:none;
+margin-top:12px;
+font-size:15px;
+}
+
+input{
+background:rgba(255,255,255,.08);
+color:white;
+text-align:center;
+}
+
+button{
+background:linear-gradient(135deg,var(--accent),#ff85a2);
+color:white;
+font-weight:600;
+cursor:pointer;
+}
+
+img,video{
+width:100%;
+border-radius:20px;
+margin-bottom:12px;
+}
+
+.heart{
+position:fixed;
+top:-10px;
+font-size:18px;
+animation:fall linear infinite;
+pointer-events:none;
+}
+
+.particle{
+position:absolute;
+pointer-events:none;
+animation:explode .7s ease-out forwards;
+}
+
+.popup{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%) scale(0);
+background:linear-gradient(135deg,#ff5c8a,#ff85a2);
+padding:22px 26px;
+border-radius:24px;
+font-size:22px;
+font-weight:700;
+animation:pop .6s ease forwards;
+z-index:9;
+}
+
+@keyframes glow{
+from{text-shadow:0 0 5px var(--accent)}
+to{text-shadow:0 0 20px var(--accent)}
+}
+@keyframes fade{
+from{opacity:0;transform:scale(.9)}
+to{opacity:1;transform:scale(1)}
+}
+@keyframes fall{
+to{transform:translateY(110vh) rotate(360deg);opacity:0}
+}
+@keyframes explode{
+to{transform:translate(var(--x),var(--y)) scale(0);opacity:0}
+}
+@keyframes pop{
+to{transform:translate(-50%,-50%) scale(1)}
+}
+</style>
+</head>
+
+<body>
+
+<!-- SOUND -->
+<audio id="soundClick" src="sounds/love.mp3"></audio>
+<audio id="soundStart" src="sounds/roman.mp3"></audio>
+<audio id="soundEnd" src="sounds/wow.mp3"></audio>
+
+<!-- LOGIN -->
+<div id="loginPage" class="page">
+<div class="card">
+<h2 class="name">🔐 Rahasia Kita</h2>
+<input type="password" id="pass" placeholder="Password ❤️">
+<button onclick="loginUser()">Masuk</button>
+<p id="err" style="color:#ff6b6b;text-align:center"></p>
+</div>
+</div>
+
+<!-- HOME -->
+<div id="home" class="page" style="display:none">
+<div class="card">
+<h1 class="name" id="nama"></h1>
+<p style="text-align:center">Kamu bukan cuma penting, kamu rumah 🤍</p>
+<button onclick="goPage('album')">Album Kita 📸</button>
+<button onclick="goPage('surat')">Surat Cinta 💌</button>
+<button onclick="goPage('game')">Game Tangkap Kita 👫</button>
+</div>
+</div>
+
+<!-- ALBUM -->
+<div id="album" class="page" style="display:none">
+<div class="card">
+<h2 class="name">📸 Album</h2>
+<div class="scroll-content">
+<img src="images/foto.jpg">
+<img src="images/gg.jpg">
+<video controls>
+<source src="images/video.mp4" type="video/mp4">
+<source src="images/gogo.mp4" type="video/mp4">
+</video>
+<img src="images/ii.jpg">
+<img src="images/yu.jpg">
+<img src="images/ff.jpg">
+<img src="images/mk.jpg">
+<img src="images/jo.jpg">
+<img src="images/ii.jpg">
+<img src="images/op.jpg">
+<img src="images/pi.jpg">
+
+</div>
+<button onclick="goPage('home')">Kembali</button>
+</div>
+</div>
+
+<!-- SURAT -->
+<div id="surat" class="page" style="display:none">
+<div class="card">
+<h2 class="name">💌 Surat Cinta</h2>
+<div class="scroll-content">
+<p>
+Sayang,<br><br>
+Aku nggak pernah nyangka satu orang bisa punya pengaruh sebesar ini di hidupku.
+Kamu datang pelan, tapi jadi hal paling berarti yang aku punya.<br><br>
+
+Kamu adalah tempat aku pulang,
+alasan aku bertahan,
+dan senyum yang selalu aku cari.<br><br>
+
+Aku nggak janji semuanya mudah,
+tapi aku janji akan tetap ada,
+jalan bareng kamu,
+hari ini dan seterusnya.<br><br>
+
+Aku sayang kamu ❤️
+</p>
+</div>
+<button onclick="goPage('home')">Kembali</button>
+</div>
+</div>
+
+<!-- GAME -->
+<div id="game" class="page" style="display:none">
+<div class="card">
+<h2 class="name">❤️ Tangkap Kita</h2>
+<h3 style="text-align:center">
+Skor: <span id="score">0</span> |
+High: <span id="high">0</span><br>
+Waktu: <span id="time">30</span>s
+</h3>
+
+<div id="gameArea" style="position:relative;height:300px;background:rgba(255,255,255,.05);border-radius:20px;overflow:hidden"></div>
+<p id="message" style="text-align:center;color:#ffb6c1"></p>
+
+<button onclick="startGame()">Mulai 🎮</button>
+<button onclick="goPage('home')">Kembali</button>
+</div>
+</div>
+
+<script>
+const PASSWORD="12345";
+const NAMA="Hai Ci Imut ❤️";
+nama.innerText=NAMA;
+
+let scoreValue=0,timeLeft=30;
+let gameInt,timerInt;
+let highScore=localStorage.getItem("highScore")||0;
+high.innerText=highScore;
+
+function play(a){a.currentTime=0;a.play();}
+
+function loginUser(){
+if(pass.value===PASSWORD){
+play(soundStart);
+loginPage.style.display="none";
+home.style.display="flex";
+fallingHearts();
+}else err.innerText="Password salah 😭";
+}
+
+function goPage(id){
+play(soundClick);
+document.querySelectorAll(".page").forEach(p=>p.style.display="none");
+document.getElementById(id).style.display="flex";
+}
+
+function fallingHearts(){
+setInterval(()=>{
+const h=document.createElement("div");
+h.className="heart";
+h.innerText="❤️";
+h.style.left=Math.random()*100+"vw";
+h.style.animationDuration=(3+Math.random()*3)+"s";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),6000);
+},500);
+}
+
+function startGame(){
+play(soundStart);
+scoreValue=0;
+timeLeft=30;
+score.innerText=0;
+time.innerText=timeLeft;
+message.innerText="";
+gameArea.innerHTML="";
+
+clearInterval(gameInt);
+clearInterval(timerInt);
+
+timerInt=setInterval(()=>{
+timeLeft--;
+time.innerText=timeLeft;
+if(timeLeft<=0) endGame();
+},1000);
+
+gameInt=setInterval(()=>{
+const img=document.createElement("img");
+img.src=Math.random()<0.5?"images/me.jpg":"images/her.jpg";
+img.style.width="48px";
+img.style.height="48px";
+img.style.borderRadius="50%";
+img.style.position="absolute";
+img.style.cursor="pointer";
+img.style.left=Math.random()*85+"%";
+img.style.top="-50px";
+img.style.transition="top 2s linear";
+
+img.onclick=()=>{
+play(soundClick);
+scoreValue++;
+score.innerText=scoreValue;
+explode(img.offsetLeft+24,img.offsetTop+24);
+img.remove();
+};
+
+gameArea.appendChild(img);
+setTimeout(()=>img.style.top="320px",50);
+setTimeout(()=>img.remove(),2200);
+},600);
+}
+
+function endGame(){
+clearInterval(gameInt);
+clearInterval(timerInt);
+play(soundEnd);
+
+if(scoreValue>highScore){
+highScore=scoreValue;
+localStorage.setItem("highScore",highScore);
+high.innerText=highScore;
+showPopup("💍 Mau nikah?");
+}else{
+message.innerText="🥰 Makasih udah main, sayang";
+}
+}
+
+function showPopup(text){
+const p=document.createElement("div");
+p.className="popup";
+p.innerText=text;
+gameArea.appendChild(p);
+setTimeout(()=>p.remove(),4000);
+}
+
+function explode(x,y){
+for(let i=0;i<10;i++){
+const p=document.createElement("div");
+p.className="particle";
+p.innerText="💖";
+p.style.left=x+"px";
+p.style.top=y+"px";
+p.style.setProperty("--x",(Math.random()*80-40)+"px");
+p.style.setProperty("--y",(Math.random()*80-40)+"px");
+document.body.appendChild(p);
+setTimeout(()=>p.remove(),700);
+}
+}
+</script>
+
+</body>
+</html>
